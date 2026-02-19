@@ -1,0 +1,95 @@
+.wrapper {
+  position: relative;
+  width: 100%;
+}
+
+.searchInput {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: #05050b;
+  color: var(--text);
+  outline: none;
+}
+
+.searchInput:focus {
+  border-color: var(--text);
+}
+
+.dropdown {
+  position: absolute;
+  top: 105%;
+  left: 0;
+  right: 0;
+  background: var(--bg-elevated-alt);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  z-index: 20;
+  max-height: 260px;
+  overflow-y: auto;
+}
+
+.dropdownItem {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 14px;
+  cursor: pointer;
+  font-size: 0.95rem;
+  transition: background 0.2s;
+}
+
+.dropdownItem:hover {
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.trackInfo {
+  display: flex;
+  flex-direction: column;
+}
+
+.duration {
+  opacity: 0.7;
+  font-size: 0.8rem;
+}
+
+.addButton {
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 2px 8px;
+  cursor: pointer;
+  color: var(--text);
+}
+
+.selectedList {
+  margin-top: 12px;
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.03);
+  padding: 6px 0;
+}
+
+.selectedItem {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 14px;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+
+.selectedItem:last-child {
+  border-bottom: none;
+}
+
+.selectedRight {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.removeButton {
+  background: transparent;
+  border: none;
+  color: #aaa;
+  cursor: pointer;
+  font-size: 1rem;
+}

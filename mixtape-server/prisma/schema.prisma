@@ -1,0 +1,127 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+generator dbml {
+  provider = "prisma-dbml-generator"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id          String   @id @default(uuid())
+  first_name  String
+  last_name   String
+  email       String   @unique
+  password    String
+  avatar_seed String
+  created_at  DateTime @default(now())
+  updated_at  DateTime @updatedAt
+
+  playlists    Playlist[]
+  likes        PlaylistLike[]
+  PlaylistPlay PlaylistPlay[]
+}
+
+model Track {
+  id         String   @id @default(uuid())
+  title      String
+  artist     String
+  duration   Int
+  audio_url  String
+  created_at DateTime @default(now())
+
+  playlists TrackInPlaylist[]
+}
+
+model Genre {
+  id        String          @id @default(uuid())
+  name      String          @unique
+  playlists PlaylistGenre[]
+}
+
+model Playlist {
+  id                String  @id @default(uuid())
+  title             String
+  description       String?
+  cover_url         String?
+  is_public         Boolean @default(true)
+  total_duration_ms Int     @default(0)
+  listens_count     Int     @default(0)
+
+  author_id String
+  author    User   @relation(fields: [author_id], references: [id], onDelete: Cascade)
+
+  created_at DateTime @default(now())
+  updated_at DateTime @updatedAt
+
+  genres       PlaylistGenre[]
+  tags         PlaylistTag[]
+  tracks       TrackInPlaylist[]
+  liked_by     PlaylistLike[]
+  PlaylistPlay PlaylistPlay[]
+}
+
+model PlaylistPlay {
+  user_id     String
+  playlist_id String
+  played_at   DateTime @default(now())
+
+  user     User     @relation(fields: [user_id], references: [id], onDelete: Cascade)
+  playlist Playlist @relation(fields: [playlist_id], references: [id], onDelete: Cascade)
+
+  @@id([user_id, playlist_id, played_at])
+  @@index([user_id, played_at])
+}
+
+model PlaylistGenre {
+  playlist_id String
+  genre_id    String
+
+  playlist Playlist @relation(fields: [playlist_id], references: [id], onDelete: Cascade)
+  genre    Genre    @relation(fields: [genre_id], references: [id], onDelete: Cascade)
+
+  @@id([playlist_id, genre_id])
+}
+
+model TrackInPlaylist {
+  playlist_id String
+  track_id    String
+  position    Int
+
+  playlist Playlist @relation(fields: [playlist_id], references: [id], onDelete: Cascade)
+  track    Track    @relation(fields: [track_id], references: [id], onDelete: Cascade)
+
+  @@id([playlist_id, track_id])
+}
+
+model PlaylistLike {
+  user_id     String
+  playlist_id String
+  created_at  DateTime @default(now())
+
+  user     User     @relation(fields: [user_id], references: [id], onDelete: Cascade)
+  playlist Playlist @relation(fields: [playlist_id], references: [id], onDelete: Cascade)
+
+  @@id([user_id, playlist_id])
+}
+
+model Tag {
+  id   String @id @default(uuid())
+  name String @unique
+
+  playlists PlaylistTag[]
+}
+
+model PlaylistTag {
+  playlist_id String
+  tag_id      String
+
+  playlist Playlist @relation(fields: [playlist_id], references: [id], onDelete: Cascade)
+  tag      Tag      @relation(fields: [tag_id], references: [id], onDelete: Cascade)
+
+  @@id([playlist_id, tag_id])
+}

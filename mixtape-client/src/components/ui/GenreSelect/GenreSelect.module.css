@@ -1,0 +1,86 @@
+.wrapper {
+  position: relative;
+  width: 100%;
+}
+
+.inputBox {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 6px 8px;
+  min-height: 38px;
+  max-height: 38px;
+  overflow-y: auto;
+  align-content: center;
+  box-sizing: border-box;
+
+  /* Додаємо рамку вручну */
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: #05050b;
+}
+.inputBox:focus-within {
+  border-color: var(--text);
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid var(--border-light);
+  font-size: 0.8rem;
+  gap: 4px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.removeBtn {
+  background: transparent;
+  border: none;
+  color: #aaa;
+  cursor: pointer;
+  font-size: 0.8rem;
+}
+
+.searchInput {
+  flex-grow: 1;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: var(--text);
+  min-width: 120px;
+}
+
+.dropdown {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  margin-top: 4px;
+  background: var(--bg-elevated-alt);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  padding: 6px 0;
+  z-index: 50;
+  max-height: 220px;
+  overflow-y: auto;
+}
+
+.dropdownItem {
+  padding: 6px 10px;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+
+.dropdownItem:hover {
+  background: rgba(255, 255, 255, 0.05);
+}
+.chipRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+

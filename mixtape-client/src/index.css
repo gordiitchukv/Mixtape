@@ -1,0 +1,8 @@
+@import "./styles/theme.css";
+
+body {
+  margin: 0;
+  font-family: 'Inter', sans-serif;
+  background: linear-gradient(180deg, var(--bg-dark), var(--bg-dark-2));
+  color: var(--text-main);
+}

@@ -1,0 +1,138 @@
+//// ------------------------------------------------------
+//// THIS FILE WAS AUTOMATICALLY GENERATED (DO NOT MODIFY)
+//// ------------------------------------------------------
+
+Table User {
+  id String [pk]
+  first_name String [not null]
+  last_name String [not null]
+  email String [unique, not null]
+  password String [not null]
+  avatar_seed String [not null]
+  created_at DateTime [default: `now()`, not null]
+  updated_at DateTime [not null]
+  playlists Playlist [not null]
+  likes PlaylistLike [not null]
+  PlaylistPlay PlaylistPlay [not null]
+}
+
+Table Track {
+  id String [pk]
+  title String [not null]
+  artist String [not null]
+  duration Int [not null]
+  audio_url String [not null]
+  created_at DateTime [default: `now()`, not null]
+  playlists TrackInPlaylist [not null]
+}
+
+Table Genre {
+  id String [pk]
+  name String [unique, not null]
+  playlists PlaylistGenre [not null]
+}
+
+Table Playlist {
+  id String [pk]
+  title String [not null]
+  description String
+  cover_url String
+  is_public Boolean [not null, default: true]
+  total_duration_ms Int [not null, default: 0]
+  listens_count Int [not null, default: 0]
+  author_id String [not null]
+  author User [not null]
+  created_at DateTime [default: `now()`, not null]
+  updated_at DateTime [not null]
+  genres PlaylistGenre [not null]
+  tags PlaylistTag [not null]
+  tracks TrackInPlaylist [not null]
+  liked_by PlaylistLike [not null]
+  PlaylistPlay PlaylistPlay [not null]
+}
+
+Table PlaylistPlay {
+  user_id String [not null]
+  playlist_id String [not null]
+  played_at DateTime [default: `now()`, not null]
+  user User [not null]
+  playlist Playlist [not null]
+
+  indexes {
+    (user_id, playlist_id, played_at) [pk]
+  }
+}
+
+Table PlaylistGenre {
+  playlist_id String [not null]
+  genre_id String [not null]
+  playlist Playlist [not null]
+  genre Genre [not null]
+
+  indexes {
+    (playlist_id, genre_id) [pk]
+  }
+}
+
+Table TrackInPlaylist {
+  playlist_id String [not null]
+  track_id String [not null]
+  position Int [not null]
+  playlist Playlist [not null]
+  track Track [not null]
+
+  indexes {
+    (playlist_id, track_id) [pk]
+  }
+}
+
+Table PlaylistLike {
+  user_id String [not null]
+  playlist_id String [not null]
+  created_at DateTime [default: `now()`, not null]
+  user User [not null]
+  playlist Playlist [not null]
+
+  indexes {
+    (user_id, playlist_id) [pk]
+  }
+}
+
+Table Tag {
+  id String [pk]
+  name String [unique, not null]
+  playlists PlaylistTag [not null]
+}
+
+Table PlaylistTag {
+  playlist_id String [not null]
+  tag_id String [not null]
+  playlist Playlist [not null]
+  tag Tag [not null]
+
+  indexes {
+    (playlist_id, tag_id) [pk]
+  }
+}
+
+Ref: Playlist.author_id > User.id [delete: Cascade]
+
+Ref: PlaylistPlay.user_id > User.id [delete: Cascade]
+
+Ref: PlaylistPlay.playlist_id > Playlist.id [delete: Cascade]
+
+Ref: PlaylistGenre.playlist_id > Playlist.id [delete: Cascade]
+
+Ref: PlaylistGenre.genre_id > Genre.id [delete: Cascade]
+
+Ref: TrackInPlaylist.playlist_id > Playlist.id [delete: Cascade]
+
+Ref: TrackInPlaylist.track_id > Track.id [delete: Cascade]
+
+Ref: PlaylistLike.user_id > User.id [delete: Cascade]
+
+Ref: PlaylistLike.playlist_id > Playlist.id [delete: Cascade]
+
+Ref: PlaylistTag.playlist_id > Playlist.id [delete: Cascade]
+
+Ref: PlaylistTag.tag_id > Tag.id [delete: Cascade]
